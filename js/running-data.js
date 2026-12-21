@@ -1,120 +1,183 @@
-/* ==========================================================================
-   IGNITE — Running library
-   The data behind <ignite-muscle-library source="RUNNING_DATA"> on
-   exercises/running.html. Same shape as gym-muscle-data.js: an array of
-   categories, each either `muscles` (accordion groups of exercises) or a
-   flat `exercises` list.
-
-   Warm-Up and Post-Run Stretches are checklists (no `rating`) grouped by
-   what they're for, not ranked against each other — see gym-muscle-data.js
-   for the full explanation of that pattern. Runner's Knee and Runner's
-   Legs ARE ranked: `rating` is how effectively that exercise trains the
-   specific target listed, exactly like the gym library.
-
-   To add an exercise: push an object into the relevant group's
-   `exercises` array. To add a whole new group: push a { label, exercises }
-   object into a category's `muscles` array.
-   ========================================================================== */
+/* RUNNING_DATA entries share form cues in movement-guides.js.
+   Keep explicit ids when editing names or groups so saved links still work.
+   Picks are ordered by their role for the stated goal. Unranked lists use teaching order. */
 window.RUNNING_DATA = [
   {
-    key: 'warmup', label: 'Warm-Up', emoji: '🔥', accent: 'orange',
-    note: 'Start with easy movement. Pick a few drills that suit the pace and distance you plan to run.',
+    key: "warmup", label: "Warm-Up", emoji: "🔥", accent: "orange",
+    note: "Start at an easy pace and build gradually. For an easy run this may be enough. Before faster work, choose a mobility exercise and then try a technique drill.",
     muscles: [
-      { label: 'General Activation', exercises: [
-        { name: 'Brisk Walk / Light Jog', equipment: 'Bodyweight',
-          note: 'Raises your heart rate and core temperature before anything more dynamic — 2-3 minutes is enough.' },
-        { name: 'Arm Circles (Forward & Backward)', equipment: 'Bodyweight',
-          note: 'Loosens the shoulders so your arm swing stays relaxed and efficient once you pick up pace.' }
-      ]},
-      { label: 'Dynamic Leg Mobility', exercises: [
-        { name: 'Leg Swings (Front-to-Back & Lateral)', equipment: 'Bodyweight',
-          note: "Takes the hips through their full range before the repetitive, single-plane motion of running." },
-        { name: 'Walking Lunge with Twist', equipment: 'Bodyweight',
-          note: 'Opens the hip flexors and warms up the quads and glutes together in one move.' },
-        { name: 'High Knees', equipment: 'Bodyweight',
-          note: 'Grooves the drive-knee lift you want in your stride and raises heart rate fast.' }
-      ]},
-      { label: 'Running-Specific Drills', exercises: [
-        { name: 'Butt Kicks', equipment: 'Bodyweight',
-          note: 'Activates the hamstrings and rehearses the recovery phase of your stride.' },
-        { name: 'A-Skips', equipment: 'Bodyweight',
-          note: 'Reinforces tall posture and a quick, high knee lift before you run at speed.' }
-      ]}
+      { label: "General Activation",
+        exercises: [
+          { name: "Brisk Walk / Light Jog", images: ["assets/running/walk.webp"], equipment: "Bodyweight",
+            note: "Give yourself time to feel warm. A longer or more intense session may call for a longer warm-up." },
+          { name: "Arm Circles (Forward & Backward)", images: ["assets/running/arm-circles.webp"], equipment: "Bodyweight",
+            note: "Optional shoulder movement before settling into a relaxed arm swing." }
+        ]
+      },
+      { label: "Dynamic Leg Mobility",
+        exercises: [
+          { name: "Ankle Mobility Rocks", images: ["assets/running/ankle-mobility-rocks.webp"], equipment: "Bodyweight",
+            note: "Practice moving the knee over the foot while keeping the heel down." },
+          { name: "Leg Swings (Front-to-Back & Lateral)", images: ["assets/running/leg-swings.webp"], equipment: "Bodyweight",
+            note: "Start with small swings and increase the range only while you can stay balanced." },
+          { name: "Walking Lunge with Twist", images: ["assets/running/walking-lunge-with-twist.webp"], equipment: "Bodyweight",
+            note: "Opens the hip flexors and warms up the quads and glutes together in one move." }
+        ]
+      }
     ]
   },
   {
-    key: 'runners-knee', label: "Runner's Knee", emoji: '🦵', accent: 'pink',
-    note: "Knee pain can have several causes. These are general strength exercises. If a movement hurts, stop and speak with a healthcare professional.",
+    key: "drills", label: "Running Drills", emoji: "🏃", accent: "green",
+    note: "After an easy warm-up, choose one or two drills for your goal. Practice over a short, clear stretch of level ground. Walk back between attempts and stop when you lose rhythm.",
     muscles: [
-      { label: 'Quad Strength (Kneecap Stability)', exercises: [
-        { name: 'Terminal Knee Extension', equipment: 'Resistance Band', rating: 'best' },
-        { name: 'Wall Sit', equipment: 'Bodyweight', rating: 'best' },
-        { name: 'Step-Up', equipment: 'Bodyweight / Dumbbells', rating: 'average' },
-        { name: 'Leg Extension', equipment: 'Machine', rating: 'okay' }
-      ]},
-      { label: 'Hip & Glute Stability', exercises: [
-        { name: 'Clamshell', equipment: 'Resistance Band', rating: 'best' },
-        { name: 'Side-Lying Hip Abduction', equipment: 'Bodyweight / Ankle Weight', rating: 'best' },
-        { name: 'Lateral Band Walk', equipment: 'Resistance Band', rating: 'average' },
-        { name: 'Single-Leg Glute Bridge', equipment: 'Bodyweight', rating: 'average' }
-      ]},
-      { label: 'Single-Leg Control', exercises: [
-        { name: 'Single-Leg Squat (Assisted)', equipment: 'Bodyweight', rating: 'best' },
-        { name: 'Step-Down', equipment: 'Bodyweight', rating: 'best' },
-        { name: 'Single-Leg Romanian Deadlift', equipment: 'Bodyweight / Dumbbells', rating: 'average' }
-      ]}
+      { label: "Marches & Skips",
+        exercises: [
+          { name: "A-March", images: ["assets/running/a-march.webp"], equipment: "Bodyweight", level: "Beginner",
+            note: "Learn the knee lift and opposite arm swing at walking speed." },
+          { name: "A-Skips", images: ["assets/running/a-skips.webp"], equipment: "Bodyweight", level: "Intermediate", id: "warmup-running-specific-drills-a-skips",
+            note: "Add a light bounce once the A-march feels smooth. Return to marching if the rhythm breaks." },
+          { name: "B-March", images: ["assets/running/b-march.webp"], equipment: "Bodyweight", level: "Intermediate",
+            note: "Practice the leg extension slowly before adding a skip. Keep the movement small." },
+          { name: "B-Skips", images: ["assets/running/b-skips.webp"], equipment: "Bodyweight", level: "Advanced",
+            note: "Combine a steady A-skip rhythm with the sweep from the B-march. Avoid reaching the foot far ahead." }
+        ]
+      },
+      { label: "Footwork & Rhythm",
+        exercises: [
+          { name: "Ankling", images: ["assets/running/ankling.webp"], equipment: "Bodyweight", level: "Beginner",
+            note: "Practice short, quick steps with a low foot lift." },
+          { name: "Calf Step-Overs", images: ["assets/running/calf-step-overs.webp"], equipment: "Bodyweight", level: "Intermediate",
+            note: "Progress from ankle height to calf height without lengthening the step ahead of you." },
+          { name: "High Knees", images: ["assets/running/high-knees.webp"], equipment: "Bodyweight", level: "Intermediate", id: "warmup-dynamic-leg-mobility-high-knees",
+            note: "Practice alternating knee drive. Keep steps short and stay relaxed." },
+          { name: "Butt Kicks", images: ["assets/running/butt-kicks.webp"], equipment: "Bodyweight", level: "Intermediate", id: "warmup-running-specific-drills-butt-kicks",
+            note: "Practice heel recovery at an easy pace. Let the heel rise naturally." },
+          { name: "Knee Step-Overs", images: ["assets/running/knee-step-overs.webp"], equipment: "Bodyweight", level: "Advanced",
+            note: "Build on calf step-overs. Reduce the height if you start leaning back." }
+        ]
+      },
+      { label: "Lateral Coordination",
+        exercises: [
+          { name: "Side Skips", images: ["assets/running/side-skips.webp"], equipment: "Bodyweight", level: "Intermediate",
+            note: "Practice moving sideways while keeping your torso tall. Try both directions." },
+          { name: "Carioca (Grapevine)", images: ["assets/running/carioca.webp"], equipment: "Bodyweight", level: "Advanced",
+            note: "Learn the crossover pattern at walking speed before picking up the tempo." }
+        ]
+      },
+      { label: "Speed Preparation",
+        exercises: [
+          { name: "Relaxed Strides", images: ["assets/running/relaxed-strides.webp"], equipment: "Bodyweight", level: "Intermediate",
+            note: "Use after warming up for faster running. Leave room to slow down gradually and recover fully before repeating." },
+          { name: "Straight-Leg Run", images: ["assets/running/straight-leg-run.webp"], equipment: "Bodyweight", level: "Advanced",
+            note: "Start with a low, easy range. Stop if your hamstrings feel strained." },
+          { name: "Wicket Runs", images: ["assets/running/wicket-runs.webp"], equipment: "Flat markers / mini hurdles", level: "Advanced",
+            note: "A coach can adjust spacing to your natural stride. Start with flat markers and use a clear run-out area." }
+        ]
+      }
     ]
   },
   {
-    key: 'runners-legs', label: "Runner's Legs", emoji: '💪', accent: 'cyan',
-    note: 'A complete lower-body strength routine built for runners — stronger legs mean more force per stride and a body that holds up over a full training block.',
+    key: "runners-legs", label: "Running Strength", emoji: "💪", accent: "cyan",
+    note: "Pick movements to complement your running. First picks are practical starting options for strength training. Choose alternatives for your equipment, experience or balance needs.",
     muscles: [
-      { label: 'Quads', exercises: [
-        { name: 'Goblet Squat', equipment: 'Dumbbell / Kettlebell', rating: 'best' },
-        { name: 'Bulgarian Split Squat', equipment: 'Dumbbells', rating: 'best' },
-        { name: 'Walking Lunge', equipment: 'Dumbbells', rating: 'average' },
-        { name: 'Step-Up', equipment: 'Dumbbells', rating: 'average' }
-      ]},
-      { label: 'Hamstrings', exercises: [
-        { name: 'Romanian Deadlift', equipment: 'Barbell / Dumbbells', rating: 'best' },
-        { name: 'Single-Leg Romanian Deadlift', equipment: 'Dumbbells', rating: 'best' },
-        { name: 'Nordic Curl', equipment: 'Bodyweight', rating: 'average' },
-        { name: 'Glute-Ham Raise', equipment: 'Machine', rating: 'average' }
-      ]},
-      { label: 'Calves', exercises: [
-        { name: 'Standing Calf Raise', equipment: 'Bodyweight / Barbell', rating: 'best' },
-        { name: 'Single-Leg Calf Raise', equipment: 'Bodyweight', rating: 'best' },
-        { name: 'Seated Calf Raise', equipment: 'Machine', rating: 'average' }
-      ]},
-      { label: 'Glutes', exercises: [
-        { name: 'Hip Thrust', equipment: 'Barbell', rating: 'best' },
-        { name: 'Single-Leg Hip Thrust', equipment: 'Bodyweight', rating: 'best' },
-        { name: 'Glute Bridge', equipment: 'Bodyweight', rating: 'average' }
-      ]}
+      { label: "Quads",
+        tip: "Use a goblet squat to train both legs together or a step-up for single-leg work. Add load only when the movement is steady.",
+        exercises: [
+          { name: "Goblet Squat", images: ["assets/running/goblet-squat.webp"], equipment: "Dumbbell / Kettlebell", pick: "first" },
+          { name: "Step-Up", images: ["assets/running/step-up.webp"], equipment: "Step / optional dumbbells", pick: "first" },
+          { name: "Bulgarian Split Squat", images: ["assets/running/bulgarian-split-squat.webp"], equipment: "Dumbbells", pick: "alternative" },
+          { name: "Walking Lunge", images: ["assets/running/walking-lunge.webp"], equipment: "Dumbbells", pick: "alternative" }
+        ]
+      },
+      { label: "Hamstrings",
+        tip: "Pair a hip hinge with a knee curl for two different actions. The Nordic curl is a demanding option, so start with assistance.",
+        exercises: [
+          { name: "Romanian Deadlift", images: ["assets/running/romanian-deadlift.webp"], equipment: "Barbell / Dumbbells", pick: "first" },
+          { name: "Seated Leg Curl", images: ["assets/running/seated-leg-curl.webp"], equipment: "Machine", pick: "first" },
+          { name: "Single-Leg Romanian Deadlift", images: ["assets/running/single-leg-romanian-deadlift.webp"], equipment: "Dumbbells", pick: "alternative" },
+          { name: "Glute-Ham Raise", images: ["assets/running/glute-ham-raise.webp"], equipment: "Machine", pick: "alternative" },
+          { name: "Nordic Curl", images: ["assets/running/nordic-curl.webp"], equipment: "Mat / secure ankle support", pick: "support" }
+        ]
+      },
+      { label: "Calves",
+        tip: "Standing raises train with straight knees. Seated raises load the calves with bent knees. Single-leg raises add a balance challenge.",
+        exercises: [
+          { name: "Standing Calf Raise", images: ["assets/running/standing-calf-raise.webp"], equipment: "Bodyweight / Barbell", pick: "first" },
+          { name: "Seated Calf Raise", images: ["assets/running/seated-calf-raise.webp"], equipment: "Machine", pick: "first" },
+          { name: "Single-Leg Calf Raise", images: ["assets/running/single-leg-calf-raise.webp"], equipment: "Bodyweight", pick: "alternative" }
+        ]
+      },
+      { label: "Glutes",
+        tip: "Start with a bridge on the floor or use a hip thrust for a loaded option. Step-ups let you train each side separately.",
+        exercises: [
+          { name: "Glute Bridge", images: ["assets/running/glute-bridge.webp"], equipment: "Bodyweight", pick: "first" },
+          { name: "Hip Thrust", images: ["assets/running/hip-thrust.webp"], equipment: "Barbell", pick: "first" },
+          { name: "Single-Leg Hip Thrust", images: ["assets/running/single-leg-hip-thrust.webp"], equipment: "Bodyweight", pick: "alternative" },
+          { name: "Step-Up", images: ["assets/running/step-up.webp"], equipment: "Step / optional dumbbells", pick: "alternative" }
+        ]
+      }
     ]
   },
   {
-    key: 'cooldown', label: 'Post-Run Stretches', emoji: '🧘', accent: 'violet',
-    note: 'Do these right after you finish, while everything is still warm — static stretching now helps you come back feeling fresher for the next run.',
+    key: "runners-knee", label: "Knee & Hip Strength", emoji: "🦵", accent: "pink",
+    note: "These are general strength options, not a treatment plan for runner’s knee. Choose a comfortable range. Stop if a movement hurts and seek individual guidance for knee pain.",
     muscles: [
-      { label: 'Quads & Hip Flexors', exercises: [
-        { name: 'Standing Quad Stretch', equipment: 'Bodyweight',
-          note: 'Releases the quads after the repeated knee drive of running.' },
-        { name: 'Kneeling Hip Flexor Stretch', equipment: 'Bodyweight',
-          note: 'Undoes the tightness running builds up in the front of the hip.' }
-      ]},
-      { label: 'Hamstrings & Calves', exercises: [
-        { name: 'Standing Hamstring Stretch', equipment: 'Bodyweight',
-          note: 'Lengthens the hamstrings and lower back after the push-off phase of your stride.' },
-        { name: 'Standing Calf Stretch', equipment: 'Bodyweight',
-          note: 'Eases the calves and Achilles after absorbing every footstrike.' }
-      ]},
-      { label: 'Hips & Glutes', exercises: [
-        { name: 'Figure-4 Stretch', equipment: 'Bodyweight',
-          note: 'Opens the glutes and outer hip — a common tight spot for runners.' },
-        { name: 'Pigeon Pose', equipment: 'Bodyweight',
-          note: 'A deeper hip and glute release once you have a few extra minutes to cool down.' }
-      ]}
+      { label: "Quad Strength",
+        tip: "A wall sit uses a static hold. Step-ups and knee extensions train movement through a range you can adjust.",
+        exercises: [
+          { name: "Terminal Knee Extension", images: ["assets/running/terminal-knee-extension.webp"], equipment: "Resistance Band", id: "runners-knee-quad-strength-kneecap-stability-terminal-knee-extension" },
+          { name: "Wall Sit", images: ["assets/running/wall-sit.webp"], equipment: "Wall", id: "runners-knee-quad-strength-kneecap-stability-wall-sit" },
+          { name: "Step-Up", images: ["assets/running/step-up.webp"], equipment: "Step / optional dumbbells", id: "runners-knee-quad-strength-kneecap-stability-step-up" },
+          { name: "Leg Extension", images: ["assets/running/leg-extension.webp"], equipment: "Machine", id: "runners-knee-quad-strength-kneecap-stability-leg-extension" }
+        ]
+      },
+      { label: "Hip & Glute Stability",
+        tip: "Choose side-lying work for a supported position or a band walk to practice control while standing.",
+        exercises: [
+          { name: "Clamshell", images: ["assets/running/clamshell.webp"], equipment: "Resistance Band" },
+          { name: "Side-Lying Hip Abduction", images: ["assets/running/side-lying-hip-abduction.webp"], equipment: "Bodyweight / Ankle Weight" },
+          { name: "Lateral Band Walk", images: ["assets/running/lateral-band-walk.webp"], equipment: "Resistance Band" },
+          { name: "Single-Leg Glute Bridge", images: ["assets/running/single-leg-glute-bridge.webp"], equipment: "Bodyweight" }
+        ]
+      },
+      { label: "Single-Leg Control",
+        tip: "Use support as needed. A step-down emphasizes control at the knee, while a single-leg hinge shifts the emphasis toward the hip.",
+        exercises: [
+          { name: "Single-Leg Squat (Assisted)", images: ["assets/running/assisted-single-leg-squat.webp"], equipment: "Bodyweight" },
+          { name: "Step-Down", images: ["assets/running/step-down.webp"], equipment: "Low step" },
+          { name: "Single-Leg Romanian Deadlift", images: ["assets/running/single-leg-romanian-deadlift.webp"], equipment: "Bodyweight / Dumbbells" }
+        ]
+      }
+    ]
+  },
+  {
+    key: "cooldown", label: "Cool-Down", emoji: "🧘", accent: "violet",
+    note: "Gradually bring your pace down to a walk. If you enjoy stretching, choose a comfortable hold for the areas you want to work on. Stretching is optional.",
+    muscles: [
+      { label: "Slow Down",
+        exercises: [
+          { name: "Walking Cool-Down", images: ["assets/running/walking-cool-down.webp"], equipment: "Bodyweight",
+            note: "Let your breathing settle before stopping or moving into stretches." }
+        ]
+      },
+      { label: "Quads & Hip Flexors",
+        exercises: [
+          { name: "Standing Quad Stretch", images: ["assets/running/standing-quad-stretch.webp"], equipment: "Bodyweight" },
+          { name: "Kneeling Hip Flexor Stretch", images: ["assets/running/kneeling-hip-flexor-stretch.webp"], equipment: "Bodyweight" }
+        ]
+      },
+      { label: "Hamstrings & Calves",
+        exercises: [
+          { name: "Standing Hamstring Stretch", images: ["assets/running/standing-hamstring-stretch.webp"], equipment: "Bodyweight" },
+          { name: "Standing Calf Stretch", images: ["assets/running/standing-calf-stretch.webp"], equipment: "Bodyweight" }
+        ]
+      },
+      { label: "Hips & Glutes",
+        exercises: [
+          { name: "Figure-4 Stretch", images: ["assets/running/figure-4-stretch.webp"], equipment: "Bodyweight" },
+          { name: "Pigeon Pose", images: ["assets/running/pigeon-pose.webp"], equipment: "Bodyweight" }
+        ]
+      }
     ]
   }
 ];

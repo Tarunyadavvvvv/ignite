@@ -53,16 +53,6 @@
   --dont-color: #bf284a;
   --dont-bg: rgba(245,43,135,.08);
 
-  /* ---------- Exercise-effectiveness rating (muscle library) ---------- */
-  --rate-best: #107647;
-  --rate-best-bg: rgba(39,207,134,.14);
-  --rate-average: #925900;
-  --rate-average-bg: rgba(255,187,23,.18);
-  --rate-okay: #a84d09;
-  --rate-okay-bg: rgba(224,123,26,.14);
-  --rate-poor: #bb155c;
-  --rate-poor-bg: rgba(245,43,135,.12);
-
   /* ---------- Type ---------- */
   --font-display: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;

@@ -42,7 +42,7 @@
 
   async function buildIndex() {
     const entries = [];
-    const add = (name, group, url) => entries.push({ name, group, url: base + url });
+    const add = (name, group, url, keywords = '') => entries.push({ name, group, url: base + url, keywords });
     for (const [slug, name] of Object.entries(workouts)) add(name, 'Workouts', 'exercises/' + slug + '.html');
     for (const [slug, name] of Object.entries(nutrition)) add(name, 'Nutrition', 'nutrition/' + slug + '.html');
     for (const [name, url] of Object.entries(destinations)) {
@@ -62,7 +62,7 @@
           for (const ex of group.exercises) {
             const id = window.igniteExerciseId(cat, group === cat ? null : group, ex);
             add(ex.name, (page === 'gym' ? 'Gym' : 'Running') + ' · ' + cat.label +
-              (group === cat ? '' : ' / ' + group.label), 'exercises/' + page + '.html#' + id);
+              (group === cat ? '' : ' / ' + group.label), 'exercises/' + page + '.html#' + id, cat.key);
           }
         }
       }
@@ -125,7 +125,7 @@
         const normalize = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
         const q = normalize(input.value);
         const matches = entries.filter(e => q
-          ? normalize(e.name + e.group).includes(q)
+          ? normalize(e.name + e.group).includes(q) || normalize(e.keywords).includes(q)
           : !e.url.includes('#'));
         if (q) matches.sort((a,b) => Number(normalize(b.name).startsWith(q)) - Number(normalize(a.name).startsWith(q)));
         results.replaceChildren();

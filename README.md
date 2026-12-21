@@ -43,7 +43,7 @@ component CSS applies to them unchanged.
 - [`js/components/muscle-library.js`](js/components/muscle-library.js) —
   `<ignite-muscle-library source="GYM_MUSCLE_DATA">` (the default; the
   attribute can be omitted on `exercises/gym.html`). Organized target-first
-  instead of as a flat exercise list (Back → Lats → ranked exercises).
+  instead of as a flat exercise list (Back → Lats → exercise options).
   `exercises/running.html` reuses the same component with
   `source="RUNNING_DATA"`. See "The muscle library" below.
 
@@ -72,7 +72,7 @@ fitness/
 │   ├── movement-guides.js         Shared gym and running form cues
 │   ├── running-data.js            Running categories and exercises
 │   ├── exercise-data.js           The exercise database (see below)
-│   ├── gym-muscle-data.js         Gym's muscle → exercise → rating data
+│   ├── gym-muscle-data.js         Gym exercise groups and priorities
 │   └── main.js                    Scroll-reveal, accordions, TOC scroll-spy
 ├── exercises/
 │   ├── index.html                Category hub
@@ -111,95 +111,27 @@ ordered steps, and form cues. Follow the Plank example. The optional
 views highlighting the areas in `muscles`. Check the region mappings in
 that component when adding a new muscle name.
 
-## The muscle library (Gym & Weighted, and Running)
+## Gym and running libraries
 
-`exercises/gym.html` and `exercises/running.html` don't use
-`<ignite-exercise-explorer>` — both are organized **target-first** instead
-of as a flat exercise list, via `<ignite-muscle-library>`. The component
-reads `window.GYM_MUSCLE_DATA` by default; pass `source="RUNNING_DATA"` (or
-any other global) to point it at a different data array instead — that's
-the only difference between the two pages' markup. It's a drill-down, not a
-long scrolling page:
+The [gym](js/gym-muscle-data.js) and [running](js/running-data.js)
+files supply the same [library component](js/components/muscle-library.js).
+Each category has either a flat `exercises` list or `muscles` groups with a
+`label`, an optional selection `tip` and an ordered list of exercises.
+Use a category `note` for guidance that applies across groups.
 
-1. **Big category tabs** across the top (Warm-Up, Back, Biceps/Arms, Chest,
-   Triceps, Legs, Shoulders, Core, Full Body, Cool-Down) — only one
-   category's panel is visible below at a time (defaults to the first).
-2. Inside that panel, the **left sidebar is an accordion of muscles**
-   (Lats, Upper Traps, ...) — opening one reveals its exercise alternatives,
-   styled exactly like the plain exercise list on every other category page.
-3. Clicking an exercise updates the **right-hand detail panel** — image
-   gallery, rating badge, equipment, and a short note — the same
-   list-left/detail-right shape as `<ignite-exercise-explorer>`, just one
-   level deeper (category → muscle → exercise instead of category →
-   exercise).
+- Order strength options by `pick` in the source file. Use `first` for a practical
+  starting choice, `alternative` for another way to train and `support` for
+  complementary work. Multiple movements can share the same role.
+- Running drills use `level` and an exercise-specific `note`. Full-body lifts
+  use `purpose`. Warm-ups, cool-downs and knee and hip options have no score.
+- Every distinct display name needs a cue and muscle list in
+  [movement-guides.js](js/movement-guides.js). The optional `images` field
+  can be shared across appearances of a movement or supplied per entry.
+- Search and the library share `igniteExerciseId`. When renaming a movement
+  or changing its group, preserve the existing URL fragment as `id`.
+  Use `aliases` to route old links to a consolidated exercise.
 
-`Full Body` has no muscle level — it's a flat exercise list directly under
-that tab, since it has no single target muscle.
-
-The rating (🟢 Best / 🟡 Average / 🟠 Okay / 🔴 Poor) is how effectively
-*that exercise* trains *that specific muscle* — not how popular or generally
-effective the exercise is. The same exercise legitimately gets different
-ratings under different muscles (e.g. Romanian Deadlift is 🟢 Best for both
-Hamstrings and Glutes; Upright Row is 🟡 Okay for Lateral Delts but 🔴 Poor
-for Lower Traps — it just doesn't train that one).
-
-### Warm-Up and Cool-Down (grouped by "must before/after", not ranked)
-
-`Warm-Up` (first tab) and `Cool-Down` (last tab) use the exact same
-tab → accordion-group → exercise shape as every other category — they just
-group by *when a movement is mandatory* instead of by anatomical muscle.
-Each accordion group's `label` is a "Must Before/After …" heading (e.g.
-`'Must Before Legs'`, `'Must After Shoulders'`, plus a general `'Must Before
-Every Session'` / `'Must After Every Session'` group) — opening it reveals
-the movements that are non-negotiable before or after training that
-category. Because these movements aren't being ranked against each other,
-their entries have no `rating`; the group label itself becomes the
-✅ indicator badge shown in the detail panel. Each entry still carries a
-`note` — a one-line reason it matters, shown in place of the usual
-rating-based blurb.
-
-A category can also carry a `note` (a short intro line rendered at the top
-of its panel) — used by Warm-Up and Cool-Down to explain the section, but
-available to any category.
-
-### Running
-
-`exercises/running.html` is the same component pointed at
-[`js/running-data.js`](js/running-data.js) (`window.RUNNING_DATA`) instead —
-four tabs: `Warm-Up`, `Runner's Knee`, `Runner's Legs` and `Post-Run
-Stretches`, using the exact same shapes described above (`Warm-Up` and
-`Post-Run Stretches` are "must before/after" checklists; `Runner's Knee`
-and `Runner's Legs` are ranked muscle groups). Running is accessible from the shared navigation and homepage.
-It sits outside the numbered sequence of training phases.
-
-### Editing the muscle library
-
-Gym categories and rankings live in
-[`js/gym-muscle-data.js`](js/gym-muscle-data.js) as
-`window.GYM_MUSCLE_DATA` — an array of categories (Running's
-[`js/running-data.js`](js/running-data.js) follows the identical shape).
-Most have a `muscles` array (each `{ label, exercises }`), including
-`Warm-Up` and `Cool-Down` (where `label` is a "Must Before/After …"
-grouping instead of a muscle name). Only `Full Body` has a flat
-`exercises` array directly instead, since it has no single target muscle
-and nothing to group by.
-
-To add an exercise alternative:
-
-```js
-{ name: 'Cable Curl', equipment: 'Cable Machine', rating: 'average' }
-```
-
-into the relevant muscle's `exercises` array. `rating` is one of `'best'`,
-`'average'`, `'okay'`, `'poor'`. An exercise row is anchor-linkable
-(`exercises/gym.html#<id>`) — it gets an auto-generated id from its name,
-unless you set an explicit `id` (for example, the existing `#squat` link).
-
-Each distinct display name needs a corresponding entry in
-[movement-guides.js](js/movement-guides.js) with a `cue` and `muscles`.
-An optional image list can be shared here or assigned to a specific
-entry in the library data. Search uses the same fragment generator as
-the muscle library.
+See the [exercise review](EXERCISE-REVIEW.md) for the rationale and supporting research.
 
 ## Meal plans
 

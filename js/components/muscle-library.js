@@ -8,19 +8,18 @@
    visible below at a time. Inside a panel, the left sidebar is an accordion
    of muscles; opening one reveals its exercises (styled like the plain
    exercise list on every other category page). Clicking an exercise
-   updates the right-hand detail panel — image gallery + rating + a short
+   updates the right-hand detail panel — image gallery + selection guidance + a short
    note — exactly like <ignite-exercise-explorer>, just one drill-down
    level deeper (category → muscle → exercise instead of category → exercise).
    ========================================================================== */
 (function () {
   'use strict';
 
-  var RATING_META = {
-    best: { emoji: '🟢', label: 'Best' },
-    average: { emoji: '🟡', label: 'Average' },
-    okay: { emoji: '🟠', label: 'Okay' },
-    poor: { emoji: '🔴', label: 'Poor' }
-  };
+  const picks = { first: 'First pick', alternative: 'Alternative', support: 'Accessory' };
+
+  function labelFor(ex) {
+    return picks[ex.pick] || ex.level || ex.purpose || '';
+  }
 
   var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_CHEV_RIGHT = '<svg class="eli-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -51,7 +50,8 @@
             m.exercises.forEach(function (ex) {
               var id = window.igniteExerciseId(cat, m, ex);
               ex._id = id;
-              self._index[id] = { catKey: cat.key, catLabel: cat.label, muscleLabel: m.label, muscleIndex: mi, ex: ex };
+              self._index[id] = { catKey: cat.key, catLabel: cat.label, muscleLabel: m.label, muscleIndex: mi, tip: m.tip, ex: ex };
+              for (const alias of ex.aliases || []) self._index[alias] = self._index[id];
             });
           });
           self._openMuscle[cat.key] = 0;
@@ -125,10 +125,8 @@
       const thumb = src
         ? '<img loading="lazy" src="' + this._base + src + '" alt="">'
         : window.igniteMedia.diagram(guide.muscles);
-      const rating = RATING_META[ex.rating];
-      const rank = rating
-        ? '<span class="dot" style="background:var(--rate-' + ex.rating + ')"></span>' + rating.label + ' · '
-        : '';
+      const label = labelFor(ex);
+      const rank = label ? '<span class="exercise-role">' + esc(label) + '</span> · ' : '';
       return (
         '<button type="button" class="exercise-list-item' + (isActive ? ' is-active' : '') + '" aria-pressed="' + isActive + '" data-cat="' + cat.key + '" data-ex-id="' + ex._id + '">' +
           '<span class="eli-thumb">' + thumb + '</span>' +
@@ -238,19 +236,11 @@
       var ex = entry.ex;
       var base = this._base;
 
-      var metaTags;
-      if (ex.rating) {
-        var rating = RATING_META[ex.rating] || RATING_META.average;
-        metaTags =
-          '<span class="rate-badge rate-' + ex.rating + '">' + rating.emoji + ' ' + rating.label + '</span>' +
-          '<span class="tag">' + esc(ex.equipment) + '</span>' +
-          (entry.muscleLabel ? '<span class="tag">Targets: ' + esc(entry.muscleLabel) + '</span>' : '');
-      } else {
-        metaTags =
-          (entry.muscleLabel ? '<span class="must-badge must-badge-lg">✅ ' + esc(entry.muscleLabel) + '</span>' : '') +
-          '<span class="tag">' + esc(ex.equipment) + '</span>';
-      }
-
+      const label = labelFor(ex);
+      const metaTags =
+        (label ? '<span class="badge ' + (ex.pick === 'first' ? 'badge-beginner' : 'badge-neutral') + '">' + esc(label) + '</span>' : '') +
+        '<span class="tag">' + esc(ex.equipment) + '</span>' +
+        (entry.muscleLabel ? '<span class="tag">' + esc(entry.muscleLabel) + '</span>' : '');
       const guide = window.MOVEMENT_GUIDES[ex.name];
       const gallery = window.igniteMedia.gallery({ ...guide, ...ex }, base);
       container.innerHTML =
@@ -258,7 +248,11 @@
           '<h3>' + esc(ex.name) + '</h3>' +
           '<div class="exercise-detail-meta">' + metaTags + '</div>' +
         '</div></div>' +
+        (entry.tip ? '<p class="exercise-detail-note group-tip">' + esc(entry.tip) + '</p>' : '') +
         gallery +
+        (this.hasAttribute('show-focus') && ex.images?.length
+          ? '<div class="exercise-detail-steps"><h4>Training focus</h4><p>' + esc(guide.muscles.join(' · ')) + '</p></div>'
+          : '') +
         '<h4>How to do it</h4><p>' + esc(guide.cue) + '</p>' +
         (ex.note ? '<p class="exercise-detail-note">' + esc(ex.note) + '</p>' : '');
     }
@@ -279,7 +273,7 @@
 
       this._selectCategory(entry.catKey);
       if (entry.muscleIndex > -1) this._openMuscleGroupByIndex(entry.catKey, entry.muscleIndex);
-      this._selectExercise(entry.catKey, hash);
+      this._selectExercise(entry.catKey, entry.ex._id);
 
       const panel = this.querySelector('.muscle-panel:not([hidden])');
       const list = panel.querySelector('.exercise-list');

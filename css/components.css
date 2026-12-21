@@ -304,6 +304,11 @@ a.topic-card::after {
   border: 1px solid var(--border-subtle);
 }
 .model-frame img { width: 100%; height: clamp(160px,21vw,300px); object-fit: contain; }
+/* Keep the full running pose visible at phone widths and sharp on high-density displays. */
+ignite-muscle-library[source="RUNNING_DATA"] .model-frame img {
+  display: block; margin-inline: auto; max-width: 540px; height: clamp(212px,24vw,280px);
+}
+ignite-muscle-library[source="RUNNING_DATA"] .eli-thumb { background: #fff; padding: 2px; }
 .focus-map {
   display: flex; align-items: center; justify-content: center; gap: clamp(18px,4vw,48px);
   margin: 0 0 22px; background: var(--bg-1); border-radius: var(--r-md); padding: 20px;
@@ -563,12 +568,13 @@ a.topic-card::after {
 
 /* Big, interactive category tabs — only the active one's panel shows below */
 .muscle-tabs { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 8px; margin-bottom: 28px; }
-ignite-muscle-library[source="RUNNING_DATA"] .muscle-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+ignite-muscle-library[source="RUNNING_DATA"] .muscle-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1130px) {
   .muscle-tabs { grid-template-columns: repeat(5,minmax(0,1fr)); }
 }
 @media (max-width: 560px) {
   .muscle-tabs, ignite-muscle-library[source="RUNNING_DATA"] .muscle-tabs { grid-template-columns: 1fr 1fr; }
+  ignite-muscle-library[source="RUNNING_DATA"] .muscle-tab:last-child { grid-column: 1 / -1; }
   .muscle-tabs .muscle-tab { flex-direction: row; padding: 10px; border-radius: var(--r-sm); }
   .muscle-tabs .muscle-tab-icon { font-size: 18px; }
   .muscle-tabs .muscle-tab-label { font-size: .8rem; }
@@ -598,7 +604,7 @@ ignite-muscle-library[source="RUNNING_DATA"] .muscle-tabs { grid-template-column
 
 
 .muscle-panel[hidden] { display: none; }
-.muscle-panel-note { color: var(--text-secondary); font-size: .96rem; line-height: 1.55; max-width: 680px; margin: -6px 0 22px; }
+.muscle-panel-note { color: var(--text-secondary); font-size: .96rem; line-height: 1.55; max-width: 850px; margin: -6px 0 22px; }
 
 /* Sidebar accordion: muscle → its exercises (reuses .exercise-list / .exercise-list-item) */
 .muscle-group-item { border-bottom: 1px solid var(--border-subtle); }
@@ -618,23 +624,6 @@ ignite-muscle-library[source="RUNNING_DATA"] .muscle-tabs { grid-template-column
 
 .exercise-detail-note { color: var(--text-secondary); font-size: .92rem; line-height: 1.55; }
 
-.rate-badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-family: var(--font-display); font-weight: 700; font-size: .78rem;
-  padding: 5px 12px; border-radius: var(--r-pill);
-  max-width: 100%;
-}
-.rate-best { color: var(--rate-best); background: var(--rate-best-bg); }
-.rate-average { color: var(--rate-average); background: var(--rate-average-bg); }
-.rate-okay { color: var(--rate-okay); background: var(--rate-okay-bg); }
-.rate-poor { color: var(--rate-poor); background: var(--rate-poor-bg); }
-
-/* "Must before/after <category>" indicator — Warm-Up / Cool-Down checklists */
-.must-badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-family: var(--font-display); font-weight: 700; font-size: .74rem;
-  padding: 3px 11px; border-radius: var(--r-pill);
-  color: var(--diff-intermediate); background: rgba(255,187,23,.2);
-  max-width: 100%;
-}
-.must-badge-lg { font-size: .78rem; padding: 5px 13px; }
+.muscle-panel .eli-meta { display: block; overflow-wrap: anywhere; }
+.exercise-role { font-weight: 800; color: var(--text-secondary); }
+.group-tip { padding: 12px 16px; background: var(--bg-1); border-radius: var(--r-sm); }
