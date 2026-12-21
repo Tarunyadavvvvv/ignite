@@ -18,7 +18,7 @@
 window.RUNNING_DATA = [
   {
     key: 'warmup', label: 'Warm-Up', emoji: '🔥', accent: 'orange',
-    note: 'Do these before every run — a few minutes of dynamic movement primes your muscles and joints for the repetitive impact of running, and cuts your injury risk far more than static stretching cold.',
+    note: 'Start with easy movement. Pick a few drills that suit the pace and distance you plan to run.',
     muscles: [
       { label: 'General Activation', exercises: [
         { name: 'Brisk Walk / Light Jog', equipment: 'Bodyweight',
@@ -44,7 +44,7 @@ window.RUNNING_DATA = [
   },
   {
     key: 'runners-knee', label: "Runner's Knee", emoji: '🦵', accent: 'pink',
-    note: "\"Runner's knee\" almost always traces back to weak hips and quads controlling the kneecap poorly, not a problem with the knee joint itself — these are the exercises that actually protect it.",
+    note: "Knee pain can have several causes. These are general strength exercises. If a movement hurts, stop and speak with a healthcare professional.",
     muscles: [
       { label: 'Quad Strength (Kneecap Stability)', exercises: [
         { name: 'Terminal Knee Extension', equipment: 'Resistance Band', rating: 'best' },

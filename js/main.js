@@ -18,17 +18,20 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
   /* ---------- Generic accordions (nutrition meal plans / FAQs) ---------- */
+  const linkedMeal = document.getElementById(location.hash.slice(1))?.closest('.meal-plan');
   document.querySelectorAll('.accordion-head').forEach(function (head) {
+    var item = head.closest('.accordion-item');
+    if (linkedMeal) item.classList.toggle('is-open', item === linkedMeal);
+    head.setAttribute('aria-expanded', item.classList.contains('is-open'));
     head.addEventListener('click', function () {
-      var item = head.closest('.accordion-item');
-      item.classList.toggle('is-open');
+      head.setAttribute('aria-expanded', item.classList.toggle('is-open'));
     });
   });
 
@@ -41,10 +44,10 @@
       if (section) targets.push({ link: link, section: section });
     });
     var spy = function () {
-      var pos = window.scrollY + 140;
+      var pos = 140;
       var current = null;
       targets.forEach(function (t) {
-        if (t.section.offsetTop <= pos) current = t;
+        if (t.section.getBoundingClientRect().top <= pos) current = t;
       });
       tocLinks.forEach(function (l) { l.classList.remove('is-active'); });
       if (current) current.link.classList.add('is-active');

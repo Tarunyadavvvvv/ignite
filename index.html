@@ -8,13 +8,13 @@
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="alternate icon" href="assets/icons/favicon.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/animations.css">
 <script src="js/components/ignite-header.js"></script>
+<script src="js/components/ignite-footer.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -23,29 +23,63 @@
 
 <main id="main">
 
-  <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="container hero-grid">
-      <div data-reveal>
+      <div class="hero-copy">
         <span class="eyebrow">Train smarter, happier, stronger</span>
         <h1>Better habits.<br><span class="text-gradient">A brighter you.</span></h1>
-        <p class="hero-lede">Your complete guide to workouts, nutrition and recovery — all in one place. Simple, practical progress for a healthier, happier you.</p>
+        <p class="hero-lede">Your guide to workouts, nutrition and recovery. Build healthy habits, one day at a time.</p>
+        <a href="exercises/index.html" class="btn btn-primary">Explore workouts <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- ================= QUICK LINKS ================= -->
-  <section class="container quick-links-section" data-reveal>
+  <nav class="container quick-links-section" aria-label="Explore IGNITE">
     <div class="quick-links">
-      <a class="quick-link" href="exercises/index.html"><span class="icon-badge xl shortcut-art" data-accent="pink"><img src="assets/images/shortcut-workouts.png" alt="Cartoon athlete lifting dumbbells"></span><span class="quick-link-title">Workouts</span><span class="quick-link-sub">Home, Gym &amp; More</span></a>
-      <a class="quick-link" href="exercises/running.html"><span class="icon-badge xl shortcut-art" data-accent="green"><img src="assets/images/shortcut-running.png" alt="Cartoon athlete running"></span><span class="quick-link-title">Running</span><span class="quick-link-sub">Warm Up, Run, Recover</span></a>
-      <a class="quick-link" href="nutrition/index.html"><span class="icon-badge xl shortcut-art" data-accent="amber"><img src="assets/images/shortcut-nutrition.png" alt="Cartoon athlete holding a healthy bowl"></span><span class="quick-link-title">Nutrition</span><span class="quick-link-sub">Fuel Your Goals</span></a>
-      <a class="quick-link" href="exercises/yoga.html"><span class="icon-badge xl shortcut-art yoga-art" data-accent="violet" aria-label="Yoga and meditation"><span class="yoga-symbol" aria-hidden="true">🧘</span></span><span class="quick-link-title">Yoga</span><span class="quick-link-sub">A Calmer You</span></a>
-      <a class="quick-link" href="recovery/index.html"><span class="icon-badge xl shortcut-art" data-accent="cyan"><img src="assets/images/shortcut-recovery.png" alt="Cartoon athlete resting with a moon"></span><span class="quick-link-title">Recovery</span><span class="quick-link-sub">Rest. Rebuild. Grow.</span></a>
+      <a class="quick-link" data-accent="pink" href="exercises/index.html">
+        <img src="assets/art/workouts.webp" alt="">
+        <span class="quick-link-title">Workouts</span>
+        <span class="quick-link-sub">Home, gym & more</span>
+        <span class="shortcut-arrow"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+      <a class="quick-link" data-accent="green" href="exercises/running.html">
+        <img src="assets/art/running.webp" alt="">
+        <span class="quick-link-title">Running</span>
+        <span class="quick-link-sub">Drills & stretches</span>
+        <span class="shortcut-arrow"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+      <a class="quick-link" data-accent="amber" href="nutrition/index.html">
+        <img src="assets/art/nutrition.webp" alt="">
+        <span class="quick-link-title">Nutrition</span>
+        <span class="quick-link-sub">Meals & fueling</span>
+        <span class="shortcut-arrow"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+      <a class="quick-link" data-accent="violet" href="exercises/yoga.html">
+        <img src="assets/art/yoga.webp" alt="">
+        <span class="quick-link-title">Yoga</span>
+        <span class="quick-link-sub">Balance & calm</span>
+        <span class="shortcut-arrow"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+      <a class="quick-link" data-accent="cyan" href="recovery/index.html">
+        <img src="assets/art/recovery.webp" alt="">
+        <span class="quick-link-title">Recovery</span>
+        <span class="quick-link-sub">Rest & recharge</span>
+        <span class="shortcut-arrow"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="container featured">
+    <div class="featured-heading"><h2>Exercises to try</h2><a href="exercises/index.html">All workouts <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="grid grid-3">
+      <a href="exercises/core.html#plank" class="card"><img src="assets/art/core.webp" alt="" loading="lazy"><h3>Plank</h3><span>Core training · Beginner</span></a>
+      <a href="exercises/gym.html#full-body-deadlift" class="card"><img src="assets/demos/deadlift.webp" alt="" loading="lazy"><h3>Deadlift</h3><span>Gym · Intermediate</span></a>
+      <a href="exercises/stretching.html#quad-stretch" class="card"><img src="assets/art/stretching.webp" alt="" loading="lazy"><h3>Standing Quad Stretch</h3><span>Stretching · Beginner</span></a>
     </div>
   </section>
-
 </main>
+
+<ignite-footer></ignite-footer>
 
 <script src="js/main.js"></script>
 </body>

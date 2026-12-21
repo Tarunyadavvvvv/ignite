@@ -10,11 +10,12 @@
   --grad-hero: linear-gradient(110deg, #fb2584 0%, #ff7945 100%);
   --grad-hero-soft: linear-gradient(135deg, rgba(251,37,132,.12) 0%, rgba(255,189,54,.18) 100%);
   --grad-line: linear-gradient(90deg, #fb2584, #ff7945);
-  --grad-cta: linear-gradient(110deg, #f71b85, #ff7b45);
+  --grad-cta: linear-gradient(110deg, #ed146d, #ff653c);
   --grad-volt: linear-gradient(135deg, #a7e67d, #56c6b8);
 
   /* ---------- Surfaces ---------- */
-  --bg-0: #fffdf9;
+  --bg-0: #fff;
+  --pink-ink: #cb1762;
   --bg-1: #f4fbff;
   --bg-2: #ffffff;
   --bg-3: #eaf6ff;
@@ -26,7 +27,7 @@
   /* ---------- Text ---------- */
   --text-primary: #101a55;
   --text-secondary: #4d557d;
-  --text-muted: #7780a2;
+  --text-muted: #60698a;
   --text-inverse: #ffffff;
 
   /* ---------- Accents ---------- */
@@ -39,27 +40,27 @@
   --accent-red: #f52b87;
 
   /* ---------- Difficulty ---------- */
-  --diff-beginner: #1fa968;
+  --diff-beginner: #107647;
   --diff-beginner-bg: rgba(39,207,134,.14);
-  --diff-intermediate: #d98a00;
+  --diff-intermediate: #925900;
   --diff-intermediate-bg: rgba(255,187,23,.18);
-  --diff-advanced: #e01c72;
+  --diff-advanced: #bb155c;
   --diff-advanced-bg: rgba(245,43,135,.12);
 
   /* ---------- Do / Don't ---------- */
-  --do-color: #1fa968;
+  --do-color: #107647;
   --do-bg: rgba(39,207,134,.1);
-  --dont-color: #e0335f;
+  --dont-color: #bf284a;
   --dont-bg: rgba(245,43,135,.08);
 
   /* ---------- Exercise-effectiveness rating (muscle library) ---------- */
-  --rate-best: #1fa968;
+  --rate-best: #107647;
   --rate-best-bg: rgba(39,207,134,.14);
-  --rate-average: #d98a00;
+  --rate-average: #925900;
   --rate-average-bg: rgba(255,187,23,.18);
-  --rate-okay: #e07b1a;
+  --rate-okay: #a84d09;
   --rate-okay-bg: rgba(224,123,26,.14);
-  --rate-poor: #e01c72;
+  --rate-poor: #bb155c;
   --rate-poor-bg: rgba(245,43,135,.12);
 
   /* ---------- Type ---------- */
@@ -90,10 +91,10 @@
   --dur-slow: .6s;
 
   /* ---------- Card accent rotation (topic/category cards) ---------- */
-  --accent-1: #f52b87; --accent-1-bg: linear-gradient(135deg,#fff,#ffe8f3);
+  --accent-1: #f52b87; --accent-1-bg: linear-gradient(145deg,#fff 0%,#ffd5e7);
   --accent-2: #ff9e1d; --accent-2-bg: linear-gradient(135deg,#fffdf7,#fff0d7);
-  --accent-3: #27cf86; --accent-3-bg: linear-gradient(135deg,#fff,#e4faed);
-  --accent-4: #9370f8; --accent-4-bg: linear-gradient(135deg,#fff,#eeeaff);
-  --accent-5: #2aa9f5; --accent-5-bg: linear-gradient(135deg,#fff,#e2f5ff);
-  --accent-6: #ffbb17; --accent-6-bg: linear-gradient(135deg,#fff,#fff4d5);
+  --accent-3: #27cf86; --accent-3-bg: linear-gradient(145deg,#fff 0%,#c9f6df);
+  --accent-4: #9370f8; --accent-4-bg: linear-gradient(145deg,#fff 0%,#e5daff);
+  --accent-5: #2aa9f5; --accent-5-bg: linear-gradient(145deg,#fff 0%,#ceeeff);
+  --accent-6: #ffbb17; --accent-6-bg: linear-gradient(145deg,#fff 0%,#ffedb5);
 }

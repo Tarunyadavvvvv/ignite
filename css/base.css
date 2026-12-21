@@ -1,3 +1,16 @@
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('../assets/fonts/baloo-2-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('../assets/fonts/nunito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
 /* ==========================================================================
    IGNITE — Base / Reset
    ========================================================================== */
@@ -16,7 +29,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-wrap: break-word;
 }
 
 img { max-width: 100%; display: block; }
@@ -80,7 +93,7 @@ h4 { font-size: 1.1rem; }
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--accent-pink);
+  color: var(--pink-ink);
   margin-bottom: 14px;
 }
 .eyebrow::before {
@@ -92,7 +105,7 @@ h4 { font-size: 1.1rem; }
 }
 
 .section {
-  padding: 96px 0;
+  padding: 64px 0;
   position: relative;
 }
 .section-head {

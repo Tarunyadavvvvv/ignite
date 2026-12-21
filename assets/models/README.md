@@ -1,7 +1,7 @@
 # 3D Exercise Model Images
 
-Drop the PNG demonstration images for each exercise into this folder, then
-point that exercise's `images` array at them in
+Keep original PNG demonstration images for each exercise into this folder, then
+save optimized WebP copies under `assets/demos/`. Reference these in `images` in
 [`js/exercise-data.js`](../../js/exercise-data.js) — the exercise browser
 picks them up automatically, in both the detail panel's image gallery and
 that exercise's thumbnail in the list.
@@ -12,7 +12,7 @@ Name files `<slug>-<stage>.png`, matching the exercise's `slug` in
 `exercise-data.js`, e.g. for a multi-stage lift:
 
 ```
-assets/models/squat-setup.png
+assets/models/squat-top.png
 assets/models/squat-bottom.png
 assets/models/squat-lockout.png
 ```
@@ -27,8 +27,7 @@ with paths relative to the `fitness/` project root:
   images: ['assets/models/squat-setup.png', 'assets/models/squat-bottom.png'] }
 ```
 
-That's the only change needed — no HTML to touch. An empty array (`images:
-[]`) keeps the "3D model coming soon" placeholder card.
+That's the only change needed — no HTML to touch. When images are omitted, the browser highlights the target areas in a body diagram.
 
 ## One landscape image vs. multiple portrait stages
 
@@ -62,8 +61,7 @@ array with the path(s), relative to the `fitness/` project root:
   images: ['assets/models/squat-setup.png', 'assets/models/squat-bottom.png'] }
 ```
 
-That's the only change needed — no HTML to touch. An empty array (`images:
-[]`) keeps the "3D model coming soon" placeholder card.
+That's the only change needed — no HTML to touch. When images are omitted, the browser highlights the target areas in a body diagram.
 
 ## Suggested image specs
 

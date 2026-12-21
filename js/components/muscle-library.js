@@ -24,21 +24,8 @@
 
   var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_CHEV_RIGHT = '<svg class="eli-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var ICON_CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2h6l2 2h3v11H4z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2"/></svg>';
 
-  function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-
-  function blurbFor(ex, targetLabel) {
-    var t = targetLabel || 'this movement pattern';
-    switch (ex.rating) {
-      case 'best': return 'One of the most effective exercises for training the ' + t + '.';
-      case 'average': return 'A solid, reliable option for training the ' + t + '.';
-      case 'okay': return 'Trains the ' + t + ' to some degree, but the options above it are more effective.';
-      case 'poor': return 'Commonly used, but not an effective choice for the ' + t + ' specifically.';
-      default: return '';
-    }
-  }
 
   class MuscleLibrary extends HTMLElement {
     connectedCallback() {
@@ -47,7 +34,7 @@
       this._base = /\/(exercises|nutrition|recovery)\//.test(window.location.pathname) ? '../' : '';
       this._openMuscle = {};  // categoryKey -> open muscle index (-1 = none)
       this._selected = {};    // categoryKey -> selected exercise id
-      this._index = {};       // exercise id -> { catKey, catLabel, muscleLabel, muscleIndex, ex }
+      this._index = Object.create(null);       // exercise id -> { catKey, catLabel, muscleLabel, muscleIndex, ex }
       this._activeCategory = this._data.length ? this._data[0].key : null;
 
       this._buildIndex();
@@ -62,7 +49,7 @@
         if (cat.muscles) {
           cat.muscles.forEach(function (m, mi) {
             m.exercises.forEach(function (ex) {
-              var id = ex.id || (cat.key + '-' + slugify(m.label) + '-' + slugify(ex.name));
+              var id = window.igniteExerciseId(cat, m, ex);
               ex._id = id;
               self._index[id] = { catKey: cat.key, catLabel: cat.label, muscleLabel: m.label, muscleIndex: mi, ex: ex };
             });
@@ -71,7 +58,7 @@
           if (cat.muscles[0] && cat.muscles[0].exercises[0]) self._selected[cat.key] = cat.muscles[0].exercises[0]._id;
         } else if (cat.exercises) {
           cat.exercises.forEach(function (ex) {
-            var id = ex.id || (cat.key + '-' + slugify(ex.name));
+            var id = window.igniteExerciseId(cat, null, ex);
             ex._id = id;
             self._index[id] = { catKey: cat.key, catLabel: cat.label, muscleLabel: null, muscleIndex: -1, ex: ex };
           });
@@ -85,7 +72,7 @@
       var tabs = this._data.map(function (cat) {
         var active = cat.key === self._activeCategory;
         return (
-          '<button type="button" class="muscle-tab' + (active ? ' is-active' : '') + '" data-key="' + cat.key + '" data-accent="' + cat.accent + '" role="tab" aria-selected="' + active + '">' +
+          '<button type="button" class="muscle-tab' + (active ? ' is-active' : '') + '" data-key="' + cat.key + '" data-accent="' + cat.accent + '" role="tab" aria-controls="panel-' + cat.key + '" tabindex="' + (active ? 0 : -1) + '" aria-selected="' + active + '">' +
             '<span class="muscle-tab-icon">' + cat.emoji + '</span>' +
             '<span class="muscle-tab-label">' + esc(cat.label) + '</span>' +
           '</button>'
@@ -95,7 +82,7 @@
       var panels = this._data.map(function (cat) { return self._renderPanel(cat); }).join('');
 
       this.innerHTML =
-        '<div class="muscle-tabs" role="tablist">' + tabs + '</div>' +
+        '<div class="muscle-tabs" role="tablist" aria-label="Training categories">' + tabs + '</div>' +
         '<div class="muscle-panels">' + panels + '</div>';
     }
 
@@ -108,11 +95,11 @@
         : (cat.exercises || []).map(function (ex) { return self._renderExerciseRow(cat, ex); }).join('');
 
       return (
-        '<div class="muscle-panel" data-key="' + cat.key + '"' + hiddenAttr + '>' +
+        '<div class="muscle-panel" role="tabpanel" id="panel-' + cat.key + '" data-key="' + cat.key + '"' + hiddenAttr + '>' +
           noteHtml +
           '<div class="exercise-explorer">' +
-            '<div class="explorer-sidebar"><div class="exercise-list muscle-accordion" role="listbox">' + sidebarInner + '</div></div>' +
-            '<div class="exercise-detail" data-detail-for="' + cat.key + '"></div>' +
+            '<div class="explorer-sidebar"><div class="exercise-list muscle-accordion" role="group" aria-label="Exercise choices">' + sidebarInner + '</div></div>' +
+            '<div class="exercise-detail" tabindex="-1" data-detail-for="' + cat.key + '"></div>' +
           '</div>' +
         '</div>'
       );
@@ -124,7 +111,7 @@
       var rows = muscle.exercises.map(function (ex) { return self._renderExerciseRow(cat, ex); }).join('');
       return (
         '<div class="muscle-group-item' + (isOpen ? ' is-open' : '') + '" data-muscle-index="' + index + '">' +
-          '<button type="button" class="muscle-group-head">' + esc(muscle.label) + ICON_CHEV + '</button>' +
+          '<button type="button" class="muscle-group-head" aria-expanded="' + isOpen + '">' + esc(muscle.label) + ICON_CHEV + '</button>' +
           '<div class="muscle-group-body">' + rows + '</div>' +
         '</div>'
       );
@@ -133,30 +120,21 @@
     _renderExerciseRow(cat, ex) {
       var isActive = this._selected[cat.key] === ex._id;
 
-      if (!ex.rating) {
-        // Checklist-style row (Warm-Up / Cool-Down): no effectiveness
-        // ranking — the "Must before/after <category>" group it sits under
-        // (rendered by _renderMuscleGroup) is the indicator, so the row
-        // itself just needs the name and equipment.
-        return (
-          '<button type="button" class="exercise-list-item' + (isActive ? ' is-active' : '') + '" data-cat="' + cat.key + '" data-ex-id="' + ex._id + '">' +
-            '<span class="eli-thumb">✅</span>' +
-            '<span class="eli-body">' +
-              '<span class="eli-name">' + esc(ex.name) + '</span>' +
-              '<span class="eli-meta">' + esc(ex.equipment) + '</span>' +
-            '</span>' +
-            ICON_CHEV_RIGHT +
-          '</button>'
-        );
-      }
-
-      var rating = RATING_META[ex.rating] || RATING_META.average;
+      const guide = window.MOVEMENT_GUIDES[ex.name];
+      const src = (ex.images || guide.images)?.[0];
+      const thumb = src
+        ? '<img loading="lazy" src="' + this._base + src + '" alt="">'
+        : window.igniteMedia.diagram(guide.muscles);
+      const rating = RATING_META[ex.rating];
+      const rank = rating
+        ? '<span class="dot" style="background:var(--rate-' + ex.rating + ')"></span>' + rating.label + ' · '
+        : '';
       return (
-        '<button type="button" class="exercise-list-item' + (isActive ? ' is-active' : '') + '" data-cat="' + cat.key + '" data-ex-id="' + ex._id + '">' +
-          '<span class="eli-thumb">' + rating.emoji + '</span>' +
+        '<button type="button" class="exercise-list-item' + (isActive ? ' is-active' : '') + '" aria-pressed="' + isActive + '" data-cat="' + cat.key + '" data-ex-id="' + ex._id + '">' +
+          '<span class="eli-thumb">' + thumb + '</span>' +
           '<span class="eli-body">' +
             '<span class="eli-name">' + esc(ex.name) + '</span>' +
-            '<span class="eli-meta"><span class="dot" style="background:var(--rate-' + ex.rating + ')"></span>' + rating.label + ' · ' + esc(ex.equipment) + '</span>' +
+            '<span class="eli-meta">' + rank + esc(ex.equipment) + '</span>' +
           '</span>' +
           ICON_CHEV_RIGHT +
         '</button>'
@@ -165,15 +143,37 @@
 
     _wire() {
       var self = this;
+      window.addEventListener('hashchange', () => this._resolveDeepLink());
+      this.addEventListener('keydown', e => {
+        const tab = e.target.closest('.muscle-tab');
+        if (!tab || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+        e.preventDefault();
+        const tabs = [...this.querySelectorAll('.muscle-tab')];
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length-1 :
+          (tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].click();
+        tabs[next].focus();
+      });
       this.addEventListener('click', function (e) {
         var tab = e.target.closest('.muscle-tab');
-        if (tab) { self._selectCategory(tab.getAttribute('data-key')); return; }
+        if (tab) {
+          self._selectCategory(tab.dataset.key);
+          self._selectExercise(tab.dataset.key, self._selected[tab.dataset.key]);
+          return;
+        }
 
         var head = e.target.closest('.muscle-group-head');
         if (head) { self._toggleMuscleGroup(head.closest('.muscle-group-item')); return; }
 
         var item = e.target.closest('.exercise-list-item');
-        if (item) { self._selectExercise(item.getAttribute('data-cat'), item.getAttribute('data-ex-id')); }
+        if (item) {
+          self._selectExercise(item.dataset.cat, item.dataset.exId);
+          if (matchMedia('(max-width: 840px)').matches) {
+            const detail = item.closest('.exercise-explorer').querySelector('.exercise-detail');
+            detail.focus({ preventScroll: true });
+            detail.scrollIntoView({block: 'start'});
+          }
+        }
       });
     }
 
@@ -184,6 +184,7 @@
         var active = t.getAttribute('data-key') === key;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', active);
+        t.tabIndex = active ? 0 : -1;
       });
       this.querySelectorAll('.muscle-panel').forEach(function (p) {
         p.hidden = p.getAttribute('data-key') !== key;
@@ -197,18 +198,21 @@
       var index = Number(groupEl.getAttribute('data-muscle-index'));
       var wasOpen = groupEl.classList.contains('is-open');
 
-      panel.querySelectorAll('.muscle-group-item.is-open').forEach(function (g) { g.classList.remove('is-open'); });
-      this._openMuscle[catKey] = wasOpen ? -1 : index;
-      if (!wasOpen) groupEl.classList.add('is-open');
+      this._openMuscleGroupByIndex(catKey, wasOpen ? -1 : index);
+      if (!wasOpen) {
+        this._selectExercise(catKey, groupEl.querySelector('.exercise-list-item').dataset.exId);
+        const list = groupEl.parentElement;
+        list.scrollTop += groupEl.getBoundingClientRect().top - list.getBoundingClientRect().top - 8;
+      }
     }
 
     _openMuscleGroupByIndex(catKey, index) {
       var panel = this.querySelector('.muscle-panel[data-key="' + catKey + '"]');
       if (!panel) return;
-      var groupEl = panel.querySelector('.muscle-group-item[data-muscle-index="' + index + '"]');
-      if (!groupEl) return;
-      panel.querySelectorAll('.muscle-group-item.is-open').forEach(function (g) { g.classList.remove('is-open'); });
-      groupEl.classList.add('is-open');
+      panel.querySelectorAll('.muscle-group-item').forEach((group, i) => {
+        group.classList.toggle('is-open', i === index);
+        group.querySelector('button').setAttribute('aria-expanded', i === index);
+      });
       this._openMuscle[catKey] = index;
     }
 
@@ -216,9 +220,13 @@
       var entry = this._index[exId];
       if (!entry) return;
       this._selected[catKey] = exId;
+      if (location.hash !== '#' + exId) {
+        try { history.replaceState(null, '', '#' + exId); } catch {}
+      }
 
       var panel = this.querySelector('.muscle-panel[data-key="' + catKey + '"]');
       panel.querySelectorAll('.exercise-list-item').forEach(function (el) {
+        el.setAttribute('aria-pressed', el.dataset.exId === exId);
         el.classList.toggle('is-active', el.getAttribute('data-ex-id') === exId);
       });
 
@@ -243,36 +251,25 @@
           '<span class="tag">' + esc(ex.equipment) + '</span>';
       }
 
-      var gallery;
-      if (ex.images && ex.images.length) {
-        gallery = '<div class="exercise-detail-gallery">' + ex.images.map(function (src) {
-          return '<div class="model-frame has-image"><img src="' + base + src + '" alt="' + esc(ex.name) + ' demonstration"></div>';
-        }).join('') + '</div>';
-      } else {
-        gallery = '<div class="exercise-detail-gallery"><div class="model-frame">' + ICON_CAMERA + '<span class="label">3D model coming soon</span></div></div>';
-      }
-
+      const guide = window.MOVEMENT_GUIDES[ex.name];
+      const gallery = window.igniteMedia.gallery({ ...guide, ...ex }, base);
       container.innerHTML =
         '<div class="exercise-detail-head"><div>' +
           '<h3>' + esc(ex.name) + '</h3>' +
           '<div class="exercise-detail-meta">' + metaTags + '</div>' +
         '</div></div>' +
         gallery +
-        '<p class="exercise-detail-note">' + esc(ex.note || blurbFor(ex, entry.muscleLabel)) + '</p>';
+        '<h4>How to do it</h4><p>' + esc(guide.cue) + '</p>' +
+        (ex.note ? '<p class="exercise-detail-note">' + esc(ex.note) + '</p>' : '');
     }
 
     _applyInitial() {
-      var self = this;
-      // Pre-render every category's default detail panel up front so
-      // switching tabs never reveals an empty state.
-      this._data.forEach(function (cat) {
-        var exId = self._selected[cat.key];
-        if (!exId) return;
-        var panel = self.querySelector('.muscle-panel[data-key="' + cat.key + '"]');
-        self._renderDetail(panel.querySelector('.exercise-detail'), self._index[exId]);
-      });
-
-      this._resolveDeepLink();
+      if (this._index[location.hash.slice(1)]) {
+        this._resolveDeepLink();
+        return;
+      }
+      const entry = this._index[this._selected[this._activeCategory]];
+      this._renderDetail(this.querySelector('.exercise-detail'), entry);
     }
 
     _resolveDeepLink() {
@@ -284,15 +281,11 @@
       if (entry.muscleIndex > -1) this._openMuscleGroupByIndex(entry.catKey, entry.muscleIndex);
       this._selectExercise(entry.catKey, hash);
 
-      var root = this;
-      function jump() {
-        var detail = root.querySelector('.muscle-panel[data-key="' + entry.catKey + '"] .exercise-detail');
-        // Instant, not smooth: this fires on page load before the user has
-        // done anything, so it should land immediately, not animate.
-        if (detail) detail.scrollIntoView({ behavior: 'instant', block: 'center' });
-      }
-      window.requestAnimationFrame(jump);
-      if (document.readyState !== 'complete') window.addEventListener('load', jump, { once: true });
+      const panel = this.querySelector('.muscle-panel:not([hidden])');
+      const list = panel.querySelector('.exercise-list');
+      const active = list.querySelector('.is-active');
+      list.scrollTop += active.getBoundingClientRect().top - list.getBoundingClientRect().top - 48;
+      requestAnimationFrame(() => panel.querySelector('.exercise-detail').scrollIntoView({block: 'start'}));
     }
   }
 

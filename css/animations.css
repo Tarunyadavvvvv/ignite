@@ -76,7 +76,7 @@
   *, *::before, *::after {
     animation-duration: .001s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .001s !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
   [data-reveal] { opacity: 1; transform: none; }

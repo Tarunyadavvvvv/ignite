@@ -31,7 +31,7 @@ component CSS applies to them unchanged.
 - [`js/components/ignite-header.js`](js/components/ignite-header.js) —
   `<ignite-header></ignite-header>`. Drop it right after `<body>` on any
   page — no attributes needed. It works out its own relative link depth and
-  which nav item is "active" from `location.pathname`. Change the nav once
+  which nav item is "active" from `location.pathname`. The search dialog loads local exercise data on demand. Change the nav once
   here and every page picks it up.
 - [`js/components/ignite-footer.js`](js/components/ignite-footer.js) —
   `<ignite-footer></ignite-footer>`, placed right before `</body>`. Renders
@@ -68,7 +68,9 @@ fitness/
 │   │   ├── ignite-header.js       <ignite-header>
 │   │   ├── ignite-footer.js       <ignite-footer>
 │   │   ├── exercise-explorer.js   <ignite-exercise-explorer category="...">
-│   │   └── muscle-library.js      <ignite-muscle-library> (gym.html only)
+│   │   └── muscle-library.js      <ignite-muscle-library> (gym and running)
+│   ├── movement-guides.js         Shared gym and running form cues
+│   ├── running-data.js            Running categories and exercises
 │   ├── exercise-data.js           The exercise database (see below)
 │   ├── gym-muscle-data.js         Gym's muscle → exercise → rating data
 │   └── main.js                    Scroll-reveal, accordions, TOC scroll-spy
@@ -85,57 +87,29 @@ fitness/
 ├── recovery/
 │   └── index.html                  Sleep, rest days, active recovery, hydration
 └── assets/
+    ├── art/                        WebP illustrations and generation notes
+    ├── demos/                      WebP exercise demonstration images
+    ├── fonts/                      Variable fonts with OFL licenses
     ├── models/                     Exercise demonstration PNGs (see its README)
     ├── images/                     Hero illustration, character reference, etc.
     └── icons/                      Reserved (site uses inline SVG + emoji)
 ```
 
-## The exercise browser (no more one-page-per-exercise)
+## Exercise browser
 
-Every category page is just a page banner plus one tag:
-`<ignite-exercise-explorer category="gym"></ignite-exercise-explorer>`.
-Clicking an exercise in the left-hand list swaps the right-hand detail panel
-in place — nothing navigates. The panel updates the URL hash (`#squat`), so
-a link like `exercises/gym.html#squat` opens that page with Squat
-pre-selected — that's how the homepage's "featured exercise" cards link in.
+The eight standard category pages use `<ignite-exercise-explorer>`.
+Each exercise can be opened directly, for example
+[Core training → Plank](exercises/core.html#plank). The filter searches
+exercise names, muscle groups and equipment. Difficulty controls are
+available when a category has more than one difficulty level.
 
-### Adding a new exercise
-
-Open [`js/exercise-data.js`](js/exercise-data.js) and add an object to the
-relevant category array:
-
-```js
-{ slug: 'lat-raise', name: 'Lateral Raise', difficulty: 'beginner',
-  equipment: 'Dumbbells', muscles: ['Shoulders'], duration: '3 x 12-15 reps',
-  desc: 'Isolates the side delts for shoulder width.',
-  steps: [], dos: [], donts: [], images: [] }
-```
-
-Save — it appears in that category's list automatically, searchable and
-filterable by difficulty. Leave `steps`/`dos`/`donts` empty until you've
-written them; the detail panel shows a friendly "Full guide coming soon"
-note instead of a dead link, so nothing is ever unclickable.
-
-### Writing the full guide for an exercise
-
-Fill in `steps` (3-5 short imperative bullets — no long paragraphs), `dos`
-and `donts` (2-3 short, exercise-specific bullets each — see the existing
-entries like `squat` or `plank` for the expected length and tone), and
-`images` (see below). That's the whole write-up — there's no separate page
-to create.
-
-### Adding 3D demonstration images
-
-See [`assets/models/README.md`](assets/models/README.md) for naming and
-sizing. Add the path(s) to that exercise's `images` array in
-`exercise-data.js` — the detail panel and the list-item thumbnail both pick
-it up automatically. Leave `images: []` for the existing "3D model coming
-soon" placeholder.
-
-Keep Do's/Don'ts and steps **specific to that exercise** — if an exercise
-genuinely doesn't need much guidance (a simple warm-up move, say), it's
-fine, even preferred, to leave it lighter rather than padding it with
-generic advice.
+Add an object in [exercise-data.js](js/exercise-data.js) with a unique
+slug, name, difficulty, equipment, muscles, duration, description,
+ordered steps, and form cues. Follow the Plank example. The optional
+`images` array contains paths relative to the site root. If omitted,
+[exercise-media.js](js/components/exercise-media.js) draws front and back
+views highlighting the areas in `muscles`. Check the region mappings in
+that component when adding a new muscle name.
 
 ## The muscle library (Gym & Weighted, and Running)
 
@@ -188,21 +162,19 @@ A category can also carry a `note` (a short intro line rendered at the top
 of its panel) — used by Warm-Up and Cool-Down to explain the section, but
 available to any category.
 
-### Running (home page only)
+### Running
 
 `exercises/running.html` is the same component pointed at
 [`js/running-data.js`](js/running-data.js) (`window.RUNNING_DATA`) instead —
 four tabs: `Warm-Up`, `Runner's Knee`, `Runner's Legs` and `Post-Run
 Stretches`, using the exact same shapes described above (`Warm-Up` and
 `Post-Run Stretches` are "must before/after" checklists; `Runner's Knee`
-and `Runner's Legs` are ranked muscle groups). It's deliberately not part
-of the 9-category exercise hub or the site's 11-phase numbering — the only
-place it's linked from is the home page's Quick Links row, right after
-Workouts.
+and `Runner's Legs` are ranked muscle groups). Running is accessible from the shared navigation and homepage.
+It sits outside the numbered sequence of training phases.
 
 ### Editing the muscle library
 
-Everything for Gym & Weighted lives in
+Gym categories and rankings live in
 [`js/gym-muscle-data.js`](js/gym-muscle-data.js) as
 `window.GYM_MUSCLE_DATA` — an array of categories (Running's
 [`js/running-data.js`](js/running-data.js) follows the identical shape).
@@ -221,6 +193,17 @@ To add an exercise alternative:
 into the relevant muscle's `exercises` array. `rating` is one of `'best'`,
 `'average'`, `'okay'`, `'poor'`. An exercise row is anchor-linkable
 (`exercises/gym.html#<id>`) — it gets an auto-generated id from its name,
-unless you set an explicit `id` (only needed when something outside this
-file links to it directly, like the homepage's featured Squat card linking
-to `#squat`).
+unless you set an explicit `id` (for example, the existing `#squat` link).
+
+Each distinct display name needs a corresponding entry in
+[movement-guides.js](js/movement-guides.js) with a `cue` and `muscles`.
+An optional image list can be shared here or assigned to a specific
+entry in the library data. Search uses the same fragment generator as
+the muscle library.
+
+## Meal plans
+
+The three sample menus in [meal-plans.html](nutrition/meal-plans.html)
+use ready-to-eat portions based on the linked Health Canada food tables.
+Update the daily sum if individual estimates change. Use the fragments
+`#muscle-gain`, `#fat-loss` and `#maintenance` to link to a specific menu.

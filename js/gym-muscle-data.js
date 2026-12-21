@@ -26,7 +26,7 @@
 
    `images` is optional — paths under assets/models/ (see its README),
    shown in the detail panel when that exercise is selected. Leave it off
-   for the "3D model coming soon" placeholder.
+   to use the focus diagram.
 
    Warm-Up and Cool-Down are different from the ranked muscle categories:
    their "muscles" aren't anatomical, they're groupings like "Must Before
@@ -40,7 +40,7 @@
 window.GYM_MUSCLE_DATA = [
   {
     key: 'warmup', label: 'Warm-Up', emoji: '🔥', accent: 'orange',
-    note: 'Do these before you touch a weight — a few minutes of blood flow and joint prep now prevents needless strains later. Pick the group that matches what you\'re about to train.',
+    note: 'Choose a few easy movements for the muscles you plan to train.',
     muscles: [
       { label: 'Must Before Every Session', exercises: [
         { name: 'Light Cardio (Jumping Jacks / Brisk Walk)', equipment: 'Bodyweight',
@@ -99,61 +99,61 @@ window.GYM_MUSCLE_DATA = [
     muscles: [
       { label: 'Lats', exercises: [
         { name: 'Pull-Up / Chin-Up', equipment: 'Bodyweight', rating: 'best',
-          images: ['assets/images/pull-ups.png'] },
+          images: ['assets/demos/pull-ups.webp'] },
         { name: 'Lat Pulldown', equipment: 'Cable Machine', rating: 'best',
-          images: ['assets/images/lat-pulldown.png'] },
+          images: ['assets/demos/lat-pulldown.webp'] },
         { name: 'Straight-Arm Pulldown', equipment: 'Cable Machine', rating: 'average',
-          images: ['assets/images/Straight-Arm Pulldown.png'] },
+          images: ['assets/demos/straight-arm-pulldown.webp'] },
         { name: 'Seated Cable Row (Wide Grip)', equipment: 'Cable Machine', rating: 'okay',
-          images: ['assets/images/Seated Cable Row (Wide Grip).png'] }
+          images: ['assets/demos/seated-cable-row-wide-grip.webp'] }
       ]},
       { label: 'Upper Traps', exercises: [
         { name: 'Barbell Shrug', equipment: 'Barbell', rating: 'best',
-          images: ['assets/images/barbell shrug.png'] },
+          images: ['assets/demos/barbell-shrug.webp'] },
         { name: 'Dumbbell Shrug', equipment: 'Dumbbells', rating: 'best',
-          images: ['assets/images/Dumbbell Shrug.png'] },
+          images: ['assets/demos/dumbbell-shrug.webp'] },
         { name: 'Cable Shrug', equipment: 'Cable Machine', rating: 'average',
-          images: ['assets/images/cable shrug.png'] },
+          images: ['assets/demos/cable-shrug.webp'] },
         { name: "Farmer's Carry", equipment: 'Dumbbells / Kettlebells', rating: 'okay',
-          images: ['assets/images/farmers-carry.png'] }
+          images: ['assets/demos/farmers-carry.webp'] }
       ]},
       { label: 'Middle Traps', exercises: [
         { name: 'Chest-Supported Row', equipment: 'Dumbbells / Machine', rating: 'best',
-          images: ['assets/images/chest supported rows.png'] },
+          images: ['assets/demos/chest-supported-rows.webp'] },
         { name: 'Seated Cable Row (Neutral Grip)', equipment: 'Cable Machine', rating: 'best',
-          images: ['assets/images/seated cable row.png'] },
+          images: ['assets/demos/seated-cable-row.webp'] },
         { name: 'Reverse Fly', equipment: 'Dumbbells', rating: 'average',
-          images: ['assets/images/reverse fly with dumbbells.png'] },
+          images: ['assets/demos/reverse-fly-with-dumbbells.webp'] },
         { name: 'Face Pull', equipment: 'Cable Machine', rating: 'average',
-          images: ['assets/images/face-pulls.png'] }
+          images: ['assets/demos/face-pulls.webp'] }
       ]},
       { label: 'Lower Traps', exercises: [
         { name: 'Incline Y-Raise', equipment: 'Dumbbells', rating: 'best',
-          images: ['assets/images/incline Y raise.png'] },
+          images: ['assets/demos/incline-y-raise.webp'] },
         { name: 'Prone Trap Raise / Snow Angel', equipment: 'Bodyweight', rating: 'best',
-          images: ['assets/images/Prone Trap Raise(Snow Angel).png'] },
+          images: ['assets/demos/prone-trap-raise-snow-angel.webp'] },
         { name: 'Face Pull (High Angle)', equipment: 'Cable Machine', rating: 'average',
-          images: ['assets/images/face pulls(high angle)png.png'] }
+          images: ['assets/demos/face-pulls-high-angle-png.webp'] }
       ]},
       { label: 'Rhomboids', exercises: [
         { name: 'Bent-Over Barbell Row', equipment: 'Barbell', rating: 'best',
-          images: ['assets/images/Bent-Over Barbell Row.png'] },
+          images: ['assets/demos/bent-over-barbell-row.webp'] },
         { name: 'Seated Cable Row', equipment: 'Cable Machine', rating: 'best',
-          images: ['assets/images/seated cable row.png'] },
+          images: ['assets/demos/seated-cable-row.webp'] },
         { name: 'Reverse Pec-Deck Fly', equipment: 'Machine', rating: 'average',
-          images: ['assets/images/machine-reverse-fly.png'] },
+          images: ['assets/demos/machine-reverse-fly.webp'] },
         { name: 'Face Pull', equipment: 'Cable Machine', rating: 'average',
-          images: ['assets/images/face-pulls.png'] }
+          images: ['assets/demos/face-pulls.webp'] }
       ]},
       { label: 'Erector Spinae (Lower Back)', exercises: [
         { name: 'Deadlift', equipment: 'Barbell', rating: 'best',
-          images: ['assets/images/deadlift.png'] },
+          images: ['assets/demos/deadlift.webp'] },
         { name: 'Back Extension', equipment: 'Machine / Bench', rating: 'best',
-          images: ['assets/images/back-extension.png'] },
+          images: ['assets/demos/back-extension.webp'] },
         { name: 'Good Morning', equipment: 'Barbell', rating: 'average',
-          images: ['assets/images/good morning.png'] },
+          images: ['assets/demos/good-morning.webp'] },
         { name: 'Superman', equipment: 'Bodyweight', rating: 'okay',
-          images: ['assets/images/superman.png'] }
+          images: ['assets/demos/superman.webp'] }
       ]}
     ]
   },
@@ -163,7 +163,7 @@ window.GYM_MUSCLE_DATA = [
       { label: 'Biceps (Overall / Short Head)', exercises: [
         { name: 'Barbell Curl', equipment: 'Barbell', rating: 'best' },
         { name: 'Dumbbell Curl', equipment: 'Dumbbells', rating: 'best',
-          images: ['assets/images/dumbbell-curl2.png'] },
+          images: ['assets/demos/dumbbell-curl2.webp'] },
         { name: 'Preacher Curl', equipment: 'Barbell / Machine', rating: 'average' },
         { name: 'Cable Curl', equipment: 'Cable Machine', rating: 'average' }
       ]},
@@ -180,7 +180,7 @@ window.GYM_MUSCLE_DATA = [
       { label: 'Forearms', exercises: [
         { name: 'Wrist Curl', equipment: 'Barbell / Dumbbells', rating: 'best' },
         { name: "Farmer's Carry", equipment: 'Dumbbells / Kettlebells', rating: 'average',
-          images: ['assets/images/farmers-carry.png'] },
+          images: ['assets/demos/farmers-carry.webp'] },
         { name: 'Reverse Wrist Curl', equipment: 'Barbell / Dumbbells', rating: 'average' },
         { name: 'Standard Barbell Curl', equipment: 'Barbell', rating: 'poor' }
       ]}
@@ -191,7 +191,7 @@ window.GYM_MUSCLE_DATA = [
     muscles: [
       { label: 'Upper Chest', exercises: [
         { name: 'Incline Barbell Bench Press', equipment: 'Barbell', rating: 'best',
-          images: ['assets/images/Incline Bench Press.png'] },
+          images: ['assets/demos/incline-bench-press.webp'] },
         { name: 'Incline Dumbbell Press', equipment: 'Dumbbells', rating: 'best' },
         { name: 'Incline Cable Fly (Low-to-High)', equipment: 'Cable Machine', rating: 'average' },
         { name: 'Decline Push-Up (Feet Elevated)', equipment: 'Bodyweight', rating: 'okay' }
@@ -201,7 +201,7 @@ window.GYM_MUSCLE_DATA = [
         { name: 'Flat Dumbbell Press', equipment: 'Dumbbells', rating: 'best' },
         { name: 'Push-Up', equipment: 'Bodyweight', rating: 'average' },
         { name: 'Flat Cable Fly / Pec-Deck', equipment: 'Cable Machine', rating: 'average',
-          images: ['assets/images/miachine-fly.png'] }
+          images: ['assets/demos/miachine-fly.webp'] }
       ]},
       { label: 'Lower Chest', exercises: [
         { name: 'Dip (Torso Leaned Forward)', equipment: 'Bodyweight / Machine', rating: 'best' },
@@ -237,7 +237,7 @@ window.GYM_MUSCLE_DATA = [
     muscles: [
       { label: 'Quads', exercises: [
         { name: 'Barbell Back Squat', equipment: 'Barbell', rating: 'best', id: 'squat',
-          images: ['assets/models/squat-top.png', 'assets/models/squat-bottom.png', 'assets/models/squat-top.png'] },
+          images: ['assets/demos/squat-top.webp', 'assets/demos/squat-bottom.webp'] },
         { name: 'Leg Press', equipment: 'Machine', rating: 'best' },
         { name: 'Leg Extension', equipment: 'Machine', rating: 'average' },
         { name: 'Bulgarian Split Squat', equipment: 'Dumbbells', rating: 'average' }
@@ -247,7 +247,7 @@ window.GYM_MUSCLE_DATA = [
         { name: 'Lying / Seated Leg Curl', equipment: 'Machine', rating: 'best' },
         { name: 'Nordic Curl', equipment: 'Bodyweight', rating: 'average' },
         { name: 'Good Morning', equipment: 'Barbell', rating: 'okay',
-          images: ['assets/images/good morning.png'] }
+          images: ['assets/demos/good-morning.webp'] }
       ]},
       { label: 'Glutes', exercises: [
         { name: 'Hip Thrust', equipment: 'Barbell', rating: 'best' },
@@ -273,32 +273,32 @@ window.GYM_MUSCLE_DATA = [
     muscles: [
       { label: 'Front Delts', exercises: [
         { name: 'Overhead Barbell Press', equipment: 'Barbell', rating: 'best',
-          images: ['assets/images/overhead-barbell-press.png'] },
+          images: ['assets/demos/overhead-barbell-press.webp'] },
         { name: 'Dumbbell Shoulder Press', equipment: 'Dumbbells', rating: 'best',
-          images: ['assets/images/Dumbbell-Shoulder-Press.png'] },
+          images: ['assets/demos/dumbbell-shoulder-press.webp'] },
         { name: 'Front Raise', equipment: 'Dumbbells / Plate', rating: 'average',
-          images: ['assets/images/Front-Raise.png'] },
+          images: ['assets/demos/front-raise.webp'] },
         { name: 'Incline Bench Press', equipment: 'Barbell', rating: 'okay',
-          images: ['assets/images/Incline Bench Press.png'] }
+          images: ['assets/demos/incline-bench-press.webp'] }
       ]},
       { label: 'Lateral Delts', exercises: [
         { name: 'Dumbbell Lateral Raise', equipment: 'Dumbbells', rating: 'best',
-          images: ['assets/images/Dumbbell-Lateral-Raise.png'] },
+          images: ['assets/demos/dumbbell-lateral-raise.webp'] },
         { name: 'Cable Lateral Raise', equipment: 'Cable Machine', rating: 'best',
-          images: ['assets/images/Cable-Lateral-Raise.png'] },
+          images: ['assets/demos/cable-lateral-raise.webp'] },
         { name: 'Machine Lateral Raise', equipment: 'Machine', rating: 'average',
-          images: ['assets/images/Machine-Lateral-Raise.png'] },
+          images: ['assets/demos/machine-lateral-raise.webp'] },
         { name: 'Upright Row', equipment: 'Barbell / Dumbbells', rating: 'okay',
-          images: ['assets/images/Upright-Row.png'] }
+          images: ['assets/demos/upright-row.webp'] }
       ]},
       { label: 'Rear Delts', exercises: [
         { name: 'Face Pull', equipment: 'Cable Machine', rating: 'best',
-          images: ['assets/images/face-pulls.png'] },
+          images: ['assets/demos/face-pulls.webp'] },
         { name: 'Reverse Pec-Deck Fly', equipment: 'Machine', rating: 'best',
-          images: ['assets/images/machine-reverse-fly.png'] },
+          images: ['assets/demos/machine-reverse-fly.webp'] },
         { name: 'Bent-Over Reverse Fly', equipment: 'Dumbbells', rating: 'average' },
         { name: 'Front Raise', equipment: 'Dumbbells / Plate', rating: 'poor',
-          images: ['assets/images/Front-Raise.png'] }
+          images: ['assets/demos/front-raise.webp'] }
       ]}
     ]
   },
@@ -307,7 +307,7 @@ window.GYM_MUSCLE_DATA = [
     muscles: [
       { label: 'Upper Abs (Rectus Abdominis)', exercises: [
         { name: 'Cable Crunch', equipment: 'Cable Machine', rating: 'best',
-          images: ['assets/images/cable-crunch.png'] },
+          images: ['assets/demos/cable-crunch.webp'] },
         { name: 'Weighted Decline Sit-Up', equipment: 'Weight Plate / Bench', rating: 'best' },
         { name: 'Hanging Knee Raise', equipment: 'Bodyweight', rating: 'average' },
         { name: 'Standard Crunch', equipment: 'Bodyweight', rating: 'okay' }
@@ -329,7 +329,7 @@ window.GYM_MUSCLE_DATA = [
         { name: 'Pallof Press', equipment: 'Cable Machine', rating: 'best' },
         { name: 'Weighted Plank', equipment: 'Bodyweight / Weight Plate', rating: 'average' },
         { name: "Farmer's Carry", equipment: 'Dumbbells / Kettlebells', rating: 'okay',
-          images: ['assets/images/farmers-carry.png'] }
+          images: ['assets/demos/farmers-carry.webp'] }
       ]}
     ]
   },
@@ -337,7 +337,7 @@ window.GYM_MUSCLE_DATA = [
     key: 'full-body', label: 'Full Body', emoji: '🧍', accent: 'pink',
     exercises: [
       { name: 'Deadlift', equipment: 'Barbell', rating: 'best',
-        images: ['assets/images/deadlift.png'] },
+        images: ['assets/demos/deadlift.webp'] },
       { name: 'Clean and Press', equipment: 'Barbell', rating: 'best' },
       { name: 'Kettlebell Swing', equipment: 'Kettlebell', rating: 'average' },
       { name: 'Thruster', equipment: 'Barbell / Dumbbells', rating: 'average' },
@@ -346,7 +346,7 @@ window.GYM_MUSCLE_DATA = [
   },
   {
     key: 'cooldown', label: 'Cool-Down', emoji: '🌬️', accent: 'cyan',
-    note: 'Do these after your last set — a short cool-down brings your heart rate down and stops today\'s worked muscles from staying tight tomorrow. Pick the group that matches what you just trained.',
+    note: 'Ease out of your session with comfortable stretches for the areas you trained.',
     muscles: [
       { label: 'Must After Every Session', exercises: [
         { name: 'Deep Breathing (Box Breathing)', equipment: 'Bodyweight',
